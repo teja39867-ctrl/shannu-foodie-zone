@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Admin from './Admin.jsx'
+
+const FIREBASE_URL = "https://shannu-foodie-zone-default-rtdb.firebaseio.com/orders.json"
 
 const FOODS = [
   { id: 1, name: 'Chicken Biryani', price: 199, type: 'nonveg', img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400', desc: 'Shannu Special Dum Biryani' },
@@ -25,10 +27,27 @@ function App() {
   const [favs, setFavs] = useState(() => JSON.parse(localStorage.getItem('favs') || '[]'))
   const [showAdmin, setShowAdmin] = useState(false)
   const [lastOrder, setLastOrder] = useState(null)
-  const [orders, setOrders] = useState(() => JSON.parse(localStorage.getItem('shannu_orders') || '[]'))
+  const [orders, setOrders] = useState([])
 
   const total = cart.reduce((s, i) => s + i.price, 0)
   const grandTotal = total + (cart.length > 0 ? 30 : 0)
+
+  const loadOrders = async () => {
+    try {
+      const res = await fetch(FIREBASE_URL)
+      const data = await res.json()
+      if (data) {
+        const list = Object.entries(data).map(([key, val]) => ({ ...val, fbKey: key }))
+        setOrders(list.reverse())
+        if (lastOrder) {
+          const found = list.find(o => o.id === lastOrder.id)
+          if (found) setLastOrder(found)
+        }
+      }
+    } catch (e) {}
+  }
+
+  useEffect(() => { loadOrders(); const t = setInterval(loadOrders, 5000); return () => clearInterval(t) }, [])
 
   const toggleFav = (id) => {
     const updated = favs.includes(id) ? favs.filter(f => f !== id) : [...favs, id]
@@ -44,24 +63,22 @@ function App() {
     return true
   })
 
-  const placeOrder = () => {
+  const placeOrder = async () => {
     if (!name) return alert('Please enter your name!')
     if (!phone) return alert('Please enter phone!')
     if (!address) return alert('Please enter address!')
     if (cart.length === 0) return alert('Cart is empty!')
     const newOrder = { id: 'SF' + Date.now().toString().slice(-6), customerName: name, phone, address, items: cart, total: grandTotal, payment, status: 'Preparing', time: new Date().toLocaleTimeString() }
-    const updated = [newOrder, ...orders]
-    setOrders(updated)
-    localStorage.setItem('shannu_orders', JSON.stringify(updated))
+    await fetch(FIREBASE_URL, { method: 'POST', body: JSON.stringify(newOrder) })
     setLastOrder(newOrder)
     setCart([])
+    alert('Order Placed Successfully!')
   }
 
-  const updateStatus = (id, status) => {
-    const updated = orders.map(o => o.id === id ? { ...o, status } : o)
-    setOrders(updated)
-    localStorage.setItem('shannu_orders', JSON.stringify(updated))
-    if (lastOrder && lastOrder.id === id) setLastOrder({ ...lastOrder, status })
+  const updateStatus = async (fbKey, status) => {
+    const base = FIREBASE_URL.replace('/orders.json', '')
+    await fetch(`${base}/orders/${fbKey}.json`, { method: 'PATCH', body: JSON.stringify({ status }) })
+    loadOrders()
   }
 
   if (showAdmin) return <Admin orders={orders} updateStatus={updateStatus} onBack={() => setShowAdmin(false)} />
@@ -76,36 +93,32 @@ function App() {
           <h3>📍 Live Tracking - {lastOrder.status}</h3>
           {steps.map((s, i) => <div key={s} style={{ display: 'flex', gap: 10, marginBottom: 10 }}><span>{i <= current ? '✅' : '⚪'}</span><b style={{ color: i <= current ? 'green' : '#999' }}>{s}</b></div>)}
           <p>Total: ₹{lastOrder.total} | Payment: {lastOrder.payment}</p>
+          <p>Address: {lastOrder.address}</p>
         </div>
-        <button onClick={() => setLastOrder(null)} style={{ marginTop: 20, padding: '12px 20px', background: '#ff5722', color: 'white', border: 'none', borderRadius: 10 }}>Order More</button>
+        <button onClick={() => setLastOrder(null)} style={{ marginTop: 20, padding: '12px 20px', background: '#ff5722', color: 'white', border: 'none', borderRadius: 10 }}>Order More Food</button>
       </div>
     )
   }
 
   return (
     <div style={{ padding: 16, maxWidth: 700, margin: '0 auto', fontFamily: 'sans-serif', background: '#fff8f0', minHeight: '100vh' }}>
-      <h1 style={{ textAlign: 'center', marginBottom: 2 }}>🍔 Shannu Foodie Zone</h1>
-      <p style={{ textAlign: 'center', color: '#666', marginTop: 0 }}>Hyderabad's Best Food - Fresh & Hot</p>
-
+      <h1 style={{ textAlign: 'center' }}>🍔 Shannu Foodie Zone</h1>
+      <p style={{ textAlign: 'center', color: '#666' }}>Hyderabad's Best Food - Fresh & Hot</p>
       <input placeholder="🔍 Search Biryani, Paneer..." value={search} onChange={e => setSearch(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 12, border: '1px solid #ddd', marginBottom: 12, boxSizing: 'border-box' }} />
-
-      {/* FILTER BUTTONS */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 14, overflowX: 'auto', paddingBottom: 4 }}>
-        <button onClick={() => setFilter('all')} style={{ padding: '8px 16px', borderRadius: 20, border: 'none', background: filter === 'all' ? '#ff5722' : 'white', color: filter === 'all' ? 'white' : 'black', whiteSpace: 'nowrap' }}>All 🍽️</button>
-        <button onClick={() => setFilter('veg')} style={{ padding: '8px 16px', borderRadius: 20, border: 'none', background: filter === 'veg' ? '#22c55e' : 'white', color: filter === 'veg' ? 'white' : 'black', whiteSpace: 'nowrap' }}>🟢 Veg Only</button>
-        <button onClick={() => setFilter('nonveg')} style={{ padding: '8px 16px', borderRadius: 20, border: 'none', background: filter === 'nonveg' ? '#dc2626' : 'white', color: filter === 'nonveg' ? 'white' : 'black', whiteSpace: 'nowrap' }}>🔴 Non-Veg</button>
-        <button onClick={() => setFilter('fav')} style={{ padding: '8px 16px', borderRadius: 20, border: 'none', background: filter === 'fav' ? '#e11d48' : 'white', color: filter === 'fav' ? 'white' : 'black', whiteSpace: 'nowrap' }}>❤️ Favourites ({favs.length})</button>
+      <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
+        <button onClick={() => setFilter('all')} style={{ padding: '8px 16px', borderRadius: 20, border: 'none', background: filter === 'all' ? '#ff5722' : 'white', color: filter === 'all' ? 'white' : 'black' }}>All 🍽️</button>
+        <button onClick={() => setFilter('veg')} style={{ padding: '8px 16px', borderRadius: 20, border: 'none', background: filter === 'veg' ? '#22c55e' : 'white', color: filter === 'veg' ? 'white' : 'black' }}>🟢 Veg Only</button>
+        <button onClick={() => setFilter('nonveg')} style={{ padding: '8px 16px', borderRadius: 20, border: 'none', background: filter === 'nonveg' ? '#dc2626' : 'white', color: filter === 'nonveg' ? 'white' : 'black' }}>🔴 Non-Veg</button>
+        <button onClick={() => setFilter('fav')} style={{ padding: '8px 16px', borderRadius: 20, border: 'none', background: filter === 'fav' ? '#e11d48' : 'white', color: filter === 'fav' ? 'white' : 'black' }}>❤️ Favourites ({favs.length})</button>
       </div>
-
       <input placeholder="Enter Your Name" value={name} onChange={e => setName(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 8, boxSizing: 'border-box' }} />
       <input placeholder="Phone Number" value={phone} onChange={e => setPhone(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 8, boxSizing: 'border-box' }} />
       <input placeholder="Delivery Address" value={address} onChange={e => setAddress(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 15, boxSizing: 'border-box' }} />
-
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
         {filtered.map(f => (
           <div key={f.id} style={{ border: '1px solid #eee', borderRadius: 18, overflow: 'hidden', background: 'white', position: 'relative' }}>
             <img src={f.img} alt={f.name} style={{ width: '100%', height: 130, objectFit: 'cover' }} />
-            <button onClick={() => toggleFav(f.id)} style={{ position: 'absolute', top: 8, right: 8, border: 'none', background: 'white', borderRadius: '50%', width: 32, height: 32, fontSize: 16, cursor: 'pointer' }}>{favs.includes(f.id) ? '❤️' : '🤍'}</button>
+            <button onClick={() => toggleFav(f.id)} style={{ position: 'absolute', top: 8, right: 8, border: 'none', background: 'white', borderRadius: '50%', width: 32, height: 32, fontSize: 16 }}>{favs.includes(f.id) ? '❤️' : '🤍'}</button>
             <span style={{ position: 'absolute', top: 8, left: 8, background: f.type === 'veg' ? '#22c55e' : '#dc2626', color: 'white', fontSize: 11, padding: '3px 8px', borderRadius: 10 }}>{f.type === 'veg' ? '🟢 VEG' : '🔴 NON-VEG'}</span>
             <div style={{ padding: 12, textAlign: 'center' }}>
               <h3 style={{ margin: '4px 0' }}>{f.name}</h3>
@@ -116,8 +129,6 @@ function App() {
           </div>
         ))}
       </div>
-      {filtered.length === 0 && <p style={{ textAlign: 'center', padding: 20 }}>No items found! Try All or add Favourites ❤️</p>}
-
       <div style={{ marginTop: 20, background: 'white', padding: 18, borderRadius: 18 }}>
         <h2>🧾 Checklist ({cart.length}) - Total ₹{grandTotal}</h2>
         {cart.map((item, idx) => <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid #f0f0f0' }}><span>✅ {item.name}</span><span>₹{item.price} <button onClick={() => setCart(cart.filter((_, i) => i !== idx))}>❌</button></span></div>)}
