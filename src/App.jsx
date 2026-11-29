@@ -12,26 +12,22 @@ const RESTAURANTS = [
 ]
 
 const FOODS = [
- 
   { id: 1, resId: 1, resName: 'Kakinada Biryani House', name: 'Chicken Biryani', price: 199, oldPrice: 249, type: 'nonveg', cat: 'Biryani', rating: 4.9, reviews: 342, img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400', desc: 'Kakinada Special Dum Biryani' },
   { id: 2, resId: 1, resName: 'Kakinada Biryani House', name: 'Veg Biryani', price: 149, oldPrice: 179, type: 'veg', cat: 'Biryani', rating: 4.6, reviews: 178, img: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400', desc: 'Fragrant Veg Biryani' },
   { id: 3, resId: 1, resName: 'Kakinada Biryani House', name: 'Mutton Biryani', price: 299, oldPrice: 349, type: 'nonveg', cat: 'Biryani', rating: 4.9, reviews: 410, img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400', desc: 'Premium Mutton Biryani' },
   { id: 4, resId: 1, resName: 'Kakinada Biryani House', name: 'Chicken 65', price: 129, oldPrice: 159, type: 'nonveg', cat: 'Starters', rating: 4.8, reviews: 189, img: 'https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=400', desc: 'Spicy Crispy Starter' },
   { id: 5, resId: 1, resName: 'Kakinada Biryani House', name: 'Butter Chicken', price: 199, oldPrice: 249, type: 'nonveg', cat: 'Curry', rating: 4.8, reviews: 265, img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2c9f0d?w=400', desc: 'Creamy Tomato Gravy' },
   { id: 6, resId: 1, resName: 'Kakinada Biryani House', name: 'Chicken Fried Rice', price: 129, oldPrice: 159, type: 'nonveg', cat: 'Rice', rating: 4.7, reviews: 198, img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400', desc: 'Spicy Fried Rice' },
-  // TIFFINS
   { id: 7, resId: 2, resName: 'Shannu Tiffins', name: 'Idly (2 Pcs)', price: 40, oldPrice: 50, type: 'veg', cat: 'Tiffins', rating: 4.7, reviews: 210, img: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400', desc: 'Soft Idly + Chutney' },
   { id: 8, resId: 2, resName: 'Shannu Tiffins', name: 'Masala Dosa', price: 60, oldPrice: 80, type: 'veg', cat: 'Tiffins', rating: 4.8, reviews: 320, img: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400', desc: 'Crispy Masala Dosa' },
   { id: 9, resId: 2, resName: 'Shannu Tiffins', name: 'Puri (2 Pcs)', price: 50, oldPrice: 60, type: 'veg', cat: 'Tiffins', rating: 4.6, reviews: 140, img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400', desc: 'Puri + Curry' },
   { id: 10, resId: 2, resName: 'Shannu Tiffins', name: 'Vada', price: 35, oldPrice: 45, type: 'veg', cat: 'Tiffins', rating: 4.5, reviews: 120, img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400', desc: 'Crispy Garelu' },
   { id: 11, resId: 2, resName: 'Shannu Tiffins', name: 'Upma', price: 40, oldPrice: 50, type: 'veg', cat: 'Tiffins', rating: 4.4, reviews: 98, img: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400', desc: 'Hot Upma' },
-  // PIZZA
   { id: 12, resId: 3, resName: 'Pizza Point Kakinada', name: 'Chicken Pizza', price: 249, oldPrice: 299, type: 'nonveg', cat: 'Pizza', rating: 4.5, reviews: 190, img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400', desc: 'Cheesy Chicken Pizza' },
   { id: 13, resId: 3, resName: 'Pizza Point Kakinada', name: 'Veg Pizza', price: 199, oldPrice: 249, type: 'veg', cat: 'Pizza', rating: 4.4, reviews: 150, img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400', desc: 'Veg Loaded Pizza' },
   { id: 14, resId: 3, resName: 'Pizza Point Kakinada', name: 'Paneer Pizza', price: 229, oldPrice: 279, type: 'veg', cat: 'Pizza', rating: 4.6, reviews: 175, img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400', desc: 'Paneer Tikka Pizza' },
   { id: 15, resId: 3, resName: 'Pizza Point Kakinada', name: 'French Fries', price: 99, oldPrice: 129, type: 'veg', cat: 'Fast Food', rating: 4.5, reviews: 220, img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400', desc: 'Crispy Fries' },
   { id: 16, resId: 3, resName: 'Pizza Point Kakinada', name: 'Chicken Burger', price: 129, oldPrice: 159, type: 'nonveg', cat: 'Fast Food', rating: 4.6, reviews: 180, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400', desc: 'Juicy Burger' },
-  // DESSERTS
   { id: 17, resId: 4, resName: 'Shannu Desserts & Shakes', name: 'Chocolate Sundae', price: 120, oldPrice: 150, type: 'veg', cat: 'Desserts', rating: 4.9, reviews: 410, img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400', desc: 'Choco + Ice Cream + Nuts' },
   { id: 18, resId: 4, resName: 'Shannu Desserts & Shakes', name: 'Butterscotch', price: 100, oldPrice: 130, type: 'veg', cat: 'Desserts', rating: 4.7, reviews: 290, img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400', desc: 'Creamy Butterscotch' },
   { id: 19, resId: 4, resName: 'Shannu Desserts & Shakes', name: 'Falooda', price: 140, oldPrice: 170, type: 'veg', cat: 'Desserts', rating: 4.8, reviews: 320, img: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=400', desc: 'Royal Falooda' },
@@ -45,6 +41,9 @@ function App() {
   const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem('shannu_cart') || '[]'))
   const [showCart, setShowCart] = useState(false)
   const [showCheckout, setShowCheckout] = useState(false)
+  const [showMyOrders, setShowMyOrders] = useState(false)
+  const [trackPhone, setTrackPhone] = useState('')
+  const [trackOrderId, setTrackOrderId] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [address, setAddress] = useState('')
@@ -115,7 +114,7 @@ function App() {
     if (!name) return alert('Enter Name!'); if (!phone) return alert('Enter Phone!'); if (!address) return alert('Enter Address!'); if (cart.length === 0) return alert('Cart empty!')
     const newOrder = { id: 'SF' + Date.now().toString().slice(-6), customerName: name, phone, address, items: cart, total: grandTotal, payment, status: 'Preparing', time: new Date().toLocaleTimeString(), coupon: appliedCoupon, restaurant: cart.map(c => c.resName).filter((v, i, a) => a.indexOf(v) === i).join(', ') }
     await fetch(FIREBASE_URL, { method: 'POST', body: JSON.stringify(newOrder) })
-    setLastOrder(newOrder); setCart([]); localStorage.removeItem('shannu_cart'); setShowCart(false); setShowCheckout(false); setFeedbackDone(false); alert('Order Placed! 🎉')
+    setLastOrder(newOrder); setCart([]); localStorage.removeItem('shannu_cart'); setShowCart(false); setShowCheckout(false); setFeedbackDone(false); alert('Order Placed! 🎉 Order ID: ' + newOrder.id)
   }
   const updateStatus = async (fbKey, status) => {
     const base = FIREBASE_URL.replace('/orders.json', '')
@@ -133,14 +132,13 @@ function App() {
 
   if (showAdmin) return <Admin orders={orders} feedbacks={feedbacks} updateStatus={updateStatus} onBack={() => setShowAdmin(false)} />
 
- 
   if (lastOrder) {
     const steps = ['Preparing', 'On the Way', 'Delivered']
     const cur = steps.indexOf(lastOrder.status)
     return (
       <div style={{ padding: 20, maxWidth: 600, margin: '0 auto', fontFamily: 'sans-serif', textAlign: 'center', background: '#fff8f0', minHeight: '100vh' }}>
         <h1>✅ Order Placed!</h1><p>Order ID: <b>{lastOrder.id}</b></p>
-        <p>Hi {lastOrder.customerName}! | 📍 {lastOrder.address}</p>
+        <p>Hi {lastOrder.customerName}! | 📍 {lastOrder.address} | 📞 {lastOrder.phone}</p>
         <div style={{ background: 'white', padding: 20, borderRadius: 16, textAlign: 'left', border: '1px solid #eee' }}>
           <h3>📍 Live Tracking - {lastOrder.status} {lastOrder.status === 'On the Way' ? '🛵' : ''}</h3>
           {steps.map((s, i) => <div key={s} style={{ display: 'flex', gap: 10, marginBottom: 12 }}><span style={{ fontSize: 22 }}>{i <= cur ? '✅' : '⚪'}</span><b style={{ color: i <= cur ? 'green' : '#999', fontSize: 16 }}>{s} {i === cur ? '← You are here' : ''}</b></div>)}
@@ -156,16 +154,19 @@ function App() {
           </div>
         ) : <p style={{ background: '#dcfce7', padding: 12, borderRadius: 10 }}>🙏 Thank you for rating!</p>}
         <button onClick={() => { setLastOrder(null); setSelectedRes(null) }} style={{ marginTop: 20, padding: '12px 20px', background: '#ff5722', color: 'white', border: 'none', borderRadius: 10 }}>Back to Home</button>
+        <button onClick={() => { setLastOrder(null); setTrackPhone(phone); setShowMyOrders(true) }} style={{ marginTop: 10, marginLeft: 8, padding: '12px 20px', background: '#1f2937', color: 'white', border: 'none', borderRadius: 10 }}>📦 My Orders</button>
       </div>
     )
   }
 
   return (
     <div style={{ fontFamily: 'sans-serif', background: '#fff8f0', minHeight: '100vh', paddingBottom: 90 }}>
-      {/* HEADER - CART EKKADA UNNA KANIPISTHUNDI */}
-      <div style={{ background: '#ff7a00', padding: '14px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 20 }}>
+      <div style={{ background: '#ff7a00', padding: '14px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 20, flexWrap: 'wrap', gap: 8 }}>
         <h1 style={{ margin: 0, fontSize: 22, cursor: 'pointer' }} onClick={() => setSelectedRes(null)}>🍔 Shannu Foodie Zone</h1>
-        <button onClick={() => setShowCart(true)} style={{ background: 'white', border: 'none', padding: '8px 14px', borderRadius: 20, fontWeight: 'bold', position: 'relative' }}>🛒 Cart {cartCount > 0 && <span style={{ background: 'red', color: 'white', borderRadius: '50%', padding: '2px 7px', marginLeft: 4 }}>{cartCount}</span>} ₹{grandTotal}</button>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button onClick={() => setShowMyOrders(true)} style={{ background: 'white', border: 'none', padding: '8px 12px', borderRadius: 20, fontWeight: 'bold' }}>📦 My Orders</button>
+          <button onClick={() => setShowCart(true)} style={{ background: 'white', border: 'none', padding: '8px 14px', borderRadius: 20, fontWeight: 'bold' }}>🛒 Cart {cartCount > 0 && <span style={{ background: 'red', color: 'white', borderRadius: '50%', padding: '2px 7px', marginLeft: 4 }}>{cartCount}</span>} ₹{grandTotal}</button>
+        </div>
       </div>
       <div style={{ background: '#ffe0b2', padding: 10, textAlign: 'center', fontWeight: 'bold', color: '#e65100' }}>🔥 SHANNU50 = ₹50 OFF | WELCOME20 = 20% OFF | FREEDEL = Free Delivery | ₹499+ Free Delivery 🔥</div>
 
@@ -179,13 +180,12 @@ function App() {
           <button onClick={() => setFilter('fav')} style={{ padding: '8px 16px', borderRadius: 20, border: 'none', background: filter === 'fav' ? '#e11d48' : 'white', color: filter === 'fav' ? 'white' : 'black', whiteSpace: 'nowrap' }}>❤️ Favourites ({favs.length})</button>
         </div>
 
-        
         {!selectedRes && (
           <>
             <h3>🍽️ Restaurants Near You</h3>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
               {RESTAURANTS.map(r => (
-                <div key={r.id} onClick={() => setSelectedRes(r)} style={{ background: 'white', borderRadius: 16, overflow: 'hidden', cursor: 'pointer', border: selectedRes?.id === r.id ? '2px solid #ff5722' : '1px solid #eee' }}>
+                <div key={r.id} onClick={() => setSelectedRes(r)} style={{ background: 'white', borderRadius: 16, overflow: 'hidden', cursor: 'pointer', border: '1px solid #eee' }}>
                   <img src={r.img} style={{ width: '100%', height: 140, objectFit: 'cover' }} />
                   <div style={{ padding: 12, textAlign: 'center' }}>
                     <h3 style={{ margin: 4, fontSize: 16 }}>{r.name}</h3>
@@ -206,7 +206,6 @@ function App() {
           </div>
         )}
 
-    
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
           {filteredFoods.map(f => {
             const qty = getQty(f.id)
@@ -245,12 +244,10 @@ function App() {
         <button onClick={() => setShowAdmin(true)} style={{ width: '100%', marginTop: 20, padding: 13, background: '#1f2937', color: 'white', border: 'none', borderRadius: 12 }}>👨‍🍳 Open Admin Panel</button>
       </div>
 
-      {/* FLOATING CART BUTTON - Eppudu kanipisthundi */}
       {cartCount > 0 && !showCart && (
         <button onClick={() => setShowCart(true)} style={{ position: 'fixed', bottom: 16, left: 16, right: 16, padding: 14, background: '#22c55e', color: 'white', border: 'none', borderRadius: 14, fontSize: 16, fontWeight: 'bold', zIndex: 30, boxShadow: '0 4px 12px rgba(0,0,0,0.3)' }}>🛒 View Cart - {cartCount} items | ₹{grandTotal} →</button>
       )}
 
-      
       {showCart && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 50, display: 'flex', justifyContent: 'center', alignItems: 'flex-end' }}>
           <div style={{ background: 'white', width: '100%', maxWidth: 600, maxHeight: '90vh', overflowY: 'auto', borderRadius: '20px 20px 0 0', padding: 20 }}>
@@ -273,7 +270,7 @@ function App() {
               <button onClick={() => { if (cart.length === 0) return alert('Cart empty!'); setShowCheckout(true) }} style={{ width: '100%', padding: 14, background: '#22c55e', color: 'white', border: 'none', borderRadius: 12, fontWeight: 'bold', fontSize: 16 }}>Proceed to Checkout →</button>
             ) : (
               <div style={{ background: '#fff7ed', padding: 16, borderRadius: 14, border: '2px solid #ff7a00', marginTop: 10 }}>
-                <h3>📝 Delivery Details</h3>
+                <h3>📝 Delivery Details - Checkout lo matrame</h3>
                 <input placeholder="👤 Your Full Name *" value={name} onChange={e => setName(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 8, boxSizing: 'border-box' }} />
                 <input placeholder="📞 Phone Number *" value={phone} onChange={e => setPhone(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 8, boxSizing: 'border-box' }} />
                 <input placeholder="📍 Full Delivery Address *" value={address} onChange={e => setAddress(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 10, boxSizing: 'border-box' }} />
@@ -284,6 +281,51 @@ function App() {
                 <button onClick={() => setShowCheckout(false)} style={{ width: '100%', padding: 10, background: 'white', border: '1px solid #ddd', borderRadius: 10, marginTop: 8 }}>Back</button>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {showMyOrders && (
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 60, display: 'flex', justifyContent: 'center', alignItems: 'flex-start', paddingTop: 40 }}>
+          <div style={{ background: 'white', width: '92%', maxWidth: 600, maxHeight: '85vh', overflowY: 'auto', borderRadius: 20, padding: 20 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <h2>📦 My Orders - Track Here</h2>
+              <button onClick={() => setShowMyOrders(false)} style={{ border: 'none', background: '#eee', padding: '6px 12px', borderRadius: 20 }}>✕ Close</button>
+            </div>
+            <p style={{ color: '#666' }}>Order chesina Phone Number / Order ID enter cheyandi</p>
+            <input placeholder="📞 Phone Number - Ex: 9876543210" value={trackPhone} onChange={e => setTrackPhone(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 8, boxSizing: 'border-box' }} />
+            <input placeholder="🧾 Order ID - Ex: SF123456 (Optional)" value={trackOrderId} onChange={e => setTrackOrderId(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 12, boxSizing: 'border-box' }} />
+            {(() => {
+              if (!trackPhone && !trackOrderId) return <p style={{ textAlign: 'center', color: '#999' }}>👆 Phone Number enter cheste mee orders kanipisthayi</p>
+              const myOrders = orders.filter(o => {
+                if (trackOrderId && o.id.toLowerCase() !== trackOrderId.toLowerCase()) return false
+                if (trackPhone && !o.phone.includes(trackPhone)) return false
+                return true
+              })
+              if (myOrders.length === 0) return <p style={{ textAlign: 'center', color: 'red' }}>❌ No orders found! Phone number correct na check cheyandi</p>
+              return myOrders.map(o => {
+                const steps = ['Preparing', 'On the Way', 'Delivered']
+                const cur = steps.indexOf(o.status)
+                return (
+                  <div key={o.fbKey} style={{ border: '2px solid #ff7a00', borderRadius: 14, padding: 14, marginBottom: 12 }}>
+                    <h3 style={{ margin: '4px 0' }}>{o.id} - ₹{o.total} - <span style={{ color: 'green' }}>{o.status}</span></h3>
+                    <p style={{ margin: 4, color: '#666', fontSize: 13 }}>🕒 {o.time} | 🏪 {o.restaurant} | 💳 {o.payment}</p>
+                    <p style={{ margin: 4 }}>🧾 {o.items?.map(i => `${i.name} x ${i.qty}`).join(', ')}</p>
+                    <p style={{ margin: 4 }}>📍 {o.address}</p>
+                    <div style={{ marginTop: 10 }}>
+                      {steps.map((s, i) => (
+                        <div key={s} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
+                          <span>{i <= cur ? '✅' : '⚪'}</span>
+                          <b style={{ color: i <= cur ? 'green' : '#999' }}>{s} {i === cur ? '← You are here' : ''} {s === 'On the Way' && i === cur ? '🛵' : ''}</b>
+                        </div>
+                      ))}
+                    </div>
+                    {o.status === 'Delivered' && <p style={{ background: '#dcfce7', padding: 8, borderRadius: 8 }}>🎉 Delivered! Food nachindha? ⭐ Rating ivvandi!</p>}
+                  </div>
+                )
+              })
+            })()}
+            <button onClick={() => { setTrackPhone(''); setTrackOrderId('') }} style={{ width: '100%', padding: 10, background: 'white', border: '1px solid #ddd', borderRadius: 10 }}>Clear</button>
           </div>
         </div>
       )}
