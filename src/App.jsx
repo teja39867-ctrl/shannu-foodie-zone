@@ -4,7 +4,6 @@ import Admin from './Admin.jsx'
 const FIREBASE_URL = "https://shannu-foodie-zone-default-rtdb.firebaseio.com/orders.json"
 const FEEDBACK_URL = "https://shannu-foodie-zone-default-rtdb.firebaseio.com/feedbacks.json"
 
-// RESTAURANTS LIST - Nee Screenshot lanti
 const RESTAURANTS = [
   { id: 1, name: 'Kakinada Biryani House', rating: 4.5, time: '30-40 mins', price: '₹200 for two', img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600', tag: 'Biryani Specialist' },
   { id: 2, name: 'Shannu Tiffins', rating: 4.2, time: '15-20 mins', price: '₹100 for two', img: 'https://images.unsplash.com/photo-1630383242702-3e0c0a8a9a0e?w=600', tag: 'Tiffins & Idly' },
@@ -27,10 +26,12 @@ const FOODS = [
 function App() {
   const [selectedRes, setSelectedRes] = useState(null)
   const [cart, setCart] = useState([])
+  
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [address, setAddress] = useState('')
   const [payment, setPayment] = useState('UPI')
+  const [showCheckout, setShowCheckout] = useState(false) // Checkout Form Show/Hide
   const [search, setSearch] = useState('')
   const [coupon, setCoupon] = useState('')
   const [appliedCoupon, setAppliedCoupon] = useState('')
@@ -84,12 +85,17 @@ function App() {
     setFeedbackDone(true); setFeedbackText(''); loadFeedbacks(); alert('Thank you! ⭐')
   }
 
+  
   const placeOrder = async () => {
-    if (!name) return alert('Enter Name!'); if (!phone) return alert('Enter Phone!'); if (!address) return alert('Enter Address!'); if (cart.length === 0) return alert('Cart empty!')
+    if (!name) return alert('Please Enter Your Name!')
+    if (!phone) return alert('Please Enter Phone Number!')
+    if (!address) return alert('Please Enter Delivery Address!')
+    if (cart.length === 0) return alert('Cart empty!')
     const newOrder = { id: 'SF' + Date.now().toString().slice(-6), customerName: name, phone, address, items: cart, total: grandTotal, payment, status: 'Preparing', time: new Date().toLocaleTimeString(), coupon: appliedCoupon, restaurant: selectedRes?.name || 'Shannu Foodie Zone' }
     await fetch(FIREBASE_URL, { method: 'POST', body: JSON.stringify(newOrder) })
-    setLastOrder(newOrder); setCart([]); setFeedbackDone(false); alert('Order Placed! 🎉')
+    setLastOrder(newOrder); setCart([]); setShowCheckout(false); setFeedbackDone(false); alert('Order Placed! 🎉')
   }
+
   const updateStatus = async (fbKey, status) => {
     const base = FIREBASE_URL.replace('/orders.json', '')
     await fetch(`${base}/orders/${fbKey}.json`, { method: 'PATCH', body: JSON.stringify({ status }) }); loadOrders()
@@ -101,7 +107,7 @@ function App() {
     return (
       <div style={{ padding: 20, maxWidth: 600, margin: '0 auto', fontFamily: 'sans-serif', textAlign: 'center' }}>
         <h1>✅ Order Placed!</h1><p>Order ID: <b>{lastOrder.id}</b> | {lastOrder.restaurant}</p>
-        <p>Status: <b>{lastOrder.status}</b> | Total: ₹{lastOrder.total}</p>
+        <p>Hi {lastOrder.customerName}! Status: <b>{lastOrder.status}</b> | Total: ₹{lastOrder.total} | 📍 {lastOrder.address}</p>
         {!feedbackDone ? (
           <div style={{ background: 'white', padding: 20, borderRadius: 16, textAlign: 'left', border: '1px solid #eee' }}>
             <h3>⭐ Rate Your Food</h3>
@@ -115,7 +121,7 @@ function App() {
     )
   }
 
-  // RESTAURANT MENU PAGE - Restaurant click chesaka
+  
   if (selectedRes) {
     const menu = FOODS.filter(f => f.resId === selectedRes.id)
     return (
@@ -128,16 +134,15 @@ function App() {
           <img src={selectedRes.img} style={{ width: '100%', height: 200, objectFit: 'cover', borderRadius: 16 }} />
           <h1>{selectedRes.name}</h1>
           <p>⭐ {selectedRes.rating} • {selectedRes.time} • {selectedRes.price} • {selectedRes.tag}</p>
-          <input placeholder="Enter Your Name" value={name} onChange={e => setName(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 8, boxSizing: 'border-box' }} />
-          <input placeholder="Phone" value={phone} onChange={e => setPhone(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 8, boxSizing: 'border-box' }} />
-          <input placeholder="Address" value={address} onChange={e => setAddress(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 15, boxSizing: 'border-box' }} />
+
+          
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             {menu.map(f => (
               <div key={f.id} style={{ background: 'white', borderRadius: 16, overflow: 'hidden', border: '1px solid #eee' }}>
                 <img src={f.img} style={{ width: '100%', height: 130, objectFit: 'cover' }} />
                 <div style={{ padding: 12, textAlign: 'center' }}>
                   <h3 style={{ margin: 4 }}>{f.name}</h3>
-                  <p style={{ color: '#f59e0b', margin: 4 }}>⭐ {f.rating} ({f.reviews})</p>
+                  <p style={{ color: '#f59e0b', margin: 4 }}>⭐ {f.rating} ({f.reviews} reviews)</p>
                   <p style={{ color: '#666', fontSize: 12, margin: 0 }}>{f.desc}</p>
                   <p><s style={{ color: '#999' }}>₹{f.oldPrice}</s> <b>₹{f.price}</b></p>
                   <button onClick={() => addToCart(f)} style={{ padding: '8px 18px', background: '#ff5722', color: 'white', border: 'none', borderRadius: 20, fontWeight: 'bold' }}>Add +</button>
@@ -145,8 +150,11 @@ function App() {
               </div>
             ))}
           </div>
+
+          
           <div style={{ background: 'white', padding: 18, borderRadius: 18, marginTop: 20 }}>
             <h2>Your Cart</h2>
+            {cart.length === 0 && <p>Cart empty - Add food!</p>}
             {cart.map(item => (
               <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #eee' }}>
                 <span>{item.name} - ₹{item.price} x {item.qty}</span>
@@ -158,14 +166,31 @@ function App() {
               <button onClick={applyCoupon}>Apply</button>
             </div>
             <p style={{ textAlign: 'right' }}>Subtotal ₹{subtotal} | Discount -₹{discount} | Delivery ₹{delivery} | <b>Total ₹{grandTotal}</b></p>
-            <button onClick={placeOrder} style={{ width: '100%', padding: 14, background: '#22c55e', color: 'white', border: 'none', borderRadius: 12, fontWeight: 'bold' }}>Proceed to Checkout - ₹{grandTotal}</button>
+
+            {/* CHECKOUT BUTTON - Click cheste Details Form vasthundi */}
+            {!showCheckout ? (
+              <button onClick={() => { if (cart.length === 0) return alert('Cart empty!'); setShowCheckout(true) }} style={{ width: '100%', padding: 14, background: '#22c55e', color: 'white', border: 'none', borderRadius: 12, fontWeight: 'bold', fontSize: 16 }}>Proceed to Checkout - ₹{grandTotal} →</button>
+            ) : (
+              <div style={{ background: '#fff7ed', padding: 16, borderRadius: 14, border: '2px solid #ff7a00', marginTop: 10 }}>
+                <h3>📝 Delivery Details - Ikkada Fill Cheyandi</h3>
+                <input placeholder="👤 Your Full Name *" value={name} onChange={e => setName(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 8, boxSizing: 'border-box' }} />
+                <input placeholder="📞 Phone Number *" value={phone} onChange={e => setPhone(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 8, boxSizing: 'border-box' }} />
+                <input placeholder="📍 Full Delivery Address *" value={address} onChange={e => setAddress(e.target.value)} style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ddd', marginBottom: 10, boxSizing: 'border-box' }} />
+                <h4>💳 Payment</h4>
+                <label style={{ display: 'block', padding: 10, border: payment === 'UPI' ? '2px solid green' : '1px solid #ddd', borderRadius: 10, marginBottom: 6 }}><input type="radio" checked={payment === 'UPI'} onChange={() => setPayment('UPI')} /> UPI - GPay / PhonePe</label>
+                <label style={{ display: 'block', padding: 10, border: payment === 'Card' ? '2px solid green' : '1px solid #ddd', borderRadius: 10, marginBottom: 6 }}><input type="radio" checked={payment === 'Card'} onChange={() => setPayment('Card')} /> Card</label>
+                <label style={{ display: 'block', padding: 10, border: payment === 'Cash on Delivery' ? '2px solid green' : '1px solid #ddd', borderRadius: 10, marginBottom: 10 }}><input type="radio" checked={payment === 'Cash on Delivery'} onChange={() => setPayment('Cash on Delivery')} /> Cash on Delivery</label>
+                <button onClick={placeOrder} style={{ width: '100%', padding: 14, background: '#22c55e', color: 'white', border: 'none', borderRadius: 12, fontWeight: 'bold' }}>✅ Confirm Order - ₹{grandTotal}</button>
+                <button onClick={() => setShowCheckout(false)} style={{ width: '100%', padding: 10, background: 'white', border: '1px solid #ddd', borderRadius: 10, marginTop: 8 }}>Cancel</button>
+              </div>
+            )}
           </div>
         </div>
       </div>
     )
   }
 
-  // HOME - RESTAURANT LIST - Nee Screenshot lanti
+  
   return (
     <div style={{ fontFamily: 'sans-serif', background: '#fff8f0', minHeight: '100vh' }}>
       <div style={{ background: '#ff7a00', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -188,7 +213,6 @@ function App() {
             </div>
           ))}
         </div>
-
         <div style={{ background: 'white', padding: 18, borderRadius: 18, marginTop: 25 }}>
           <h2>⭐ Customer Reviews ({feedbacks.length})</h2>
           {feedbacks.length === 0 && <p>No reviews yet. Be first!</p>}
